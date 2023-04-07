@@ -33,9 +33,9 @@ error_pages {
 - `client_max_body_size`: Request body max size
 - Example:
 ```
-limit_client_body_size 10;
-limit_client_body_size 10k;
-limit_client_body_size 10m;
+client_max_body_size 10;
+client_max_body_size 10k;
+client_max_body_size 10m;
 ```
 
 - `location` block directive
