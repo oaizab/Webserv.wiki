@@ -30,7 +30,7 @@ error_pages {
 }
 ```
 
-- `limit_client_body_size`: Request body max size
+- `client_max_body_size`: Request body max size
 - Example:
 ```
 limit_client_body_size 10;
