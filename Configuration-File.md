@@ -82,8 +82,7 @@ The configuration file must have at least one `server` block.
 Here's an example of a configuration file:
 ```
 server {
-    host 127.0.0.1
-    port 8080
+    listen 127.0.0.1:8080
     location / {
         root /var/www/html
         autoindex on
