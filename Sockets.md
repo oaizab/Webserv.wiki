@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 Sockets provide a programming interface for network communication over TCP/IP or UDP/IP. This documentation explains the usage of sockets in Webserv, covering key concepts and functions.
 
