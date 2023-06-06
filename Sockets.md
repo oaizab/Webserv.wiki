@@ -89,6 +89,26 @@ if (bind(sockfd, (struct sockaddr*)&serverAddress, sizeof(serverAddress)) == -1)
 }
 ```
 
+## getaddrinfo
+
+The **getaddrinfo()** function in socket programming provides a flexible and convenient way to retrieve address information dynamically. Its prototype is as follows:
+
+```cpp
+int getaddrinfo(const char *node, const char *service,
+                const struct addrinfo *hints, struct addrinfo **res);
+```
+
+The getaddrinfo() function takes the following arguments:
+
+* **node**: A pointer to a null-terminated string that represents either a host name, an IP address, or NULL. When **node** is set to NULL, it indicates that the address information is not related to a specific host.
+* **service**: A pointer to a null-terminated string that represents either a service name or a port number in string format. It can also be set to NULL when the intention is to retrieve address information without specifying a specific service.
+* **hints**: A pointer to a **struct addrinfo** that provides hints or constraints for the type of address information desired. This structure should be initialized to zero using **memset()** and then specific fields can be set to control the behavior of **getaddrinfo()**. Common fields include **ai_family** (specifies the desired address family), **ai_socktype** (specifies the socket type), and **ai_protocol** (specifies the protocol). Refer to the appropriate documentation for more information on **struct addrinfo** and its fields.
+* **res**: A pointer to a pointer that will receive the linked list of **struct addrinfo** structures containing the resolved address information. This linked list should be freed using **freeaddrinfo()** when it is no longer needed to avoid memory leaks.
+
+The **getaddrinfo()** function returns an integer value indicating success or failure. A return value of zero (0) indicates success, while non-zero values indicate an error has occurred. In case of an error, the error code can be obtained using the **gai_strerror()** function, which converts the error code to a human-readable string for error handling and reporting.
+
+By utilizing the **getaddrinfo()** function with appropriate arguments and hints, developers can dynamically retrieve the required address information based on host names, service names, or other constraints, providing greater flexibility and adaptability in socket-based applications.
+
 ## Listening and Accepting Connections
 
 To set a socket to the listening state and accept incoming client connections:
