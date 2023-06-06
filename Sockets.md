@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 Sockets provide a programming interface for network communication over TCP/IP or UDP/IP. This documentation explains the usage of sockets in Webserv, covering key concepts and functions.
 
@@ -26,6 +26,18 @@ int socket(int domain, int type, int protocol);
 * **domain**: Specifies the socket domain (e.g., AF_INET for internet).
 * **type**: Specifies the socket type (e.g., SOCK_STREAM for TCP).
 * **protocol**: Typically set to 0 to choose the default protocol for the given domain and type. For TCP/IP, this is usually **IPPROTO_TCP**.
+
+### Example
+
+```cpp
+int sockfd = socket(AF_INET, SOCK_STREAM, 0);
+
+if (sockfd == -1) {
+    // Handle error
+    perror("socket");
+    exit(1);
+}
+```
 
 ## Socket Addressing
 
@@ -61,6 +73,22 @@ int bind(int socketfd, const struct sockaddr *address, socklen_t address_len);
 
 *Note*: The **getaddrinfo()** function can be used to retrieve the appropriate address information dynamically.
 
+### Example
+
+```cpp
+struct sockaddr_in serverAddress;
+
+serverAddress.sin_family = AF_INET;
+serverAddress.sin_port = htons(8080); // Port number
+serverAddress.sin_addr.s_addr = INADDR_ANY; // Bind to any available interface
+
+if (bind(sockfd, (struct sockaddr*)&serverAddress, sizeof(serverAddress)) == -1) {
+    // Handle error
+    perror("bind");
+    exit(1);
+}
+```
+
 ## Listening and Accepting Connections
 
 To set a socket to the listening state and accept incoming client connections:
@@ -72,6 +100,16 @@ int listen(int socketfd, int backlog);
 * **socketfd**: Socket file descriptor returned by socket().
 * **backlog**: Maximum number of pending connections that can be queued up (Pending connections).
 
+### Example
+
+```cpp
+if (listen(sockfd, 10) == -1) {
+    // Handle error
+    perror("listen");
+    exit(1);
+}
+```
+
 To accept connections:
 
 ```cpp
@@ -81,6 +119,20 @@ int accept(int socketfd, struct sockaddr *address, socklen_t *address_len);
 * **socketfd**: Socket file descriptor that represents the connection to the client.
 * **address**: Pointer to a sockaddr structure that will be filled with the client's IP address and port number (It can be set to NULL if the client address is not needed).
 * **address_len**: Pointer to a socklen_t structure that specifies the size of the sockaddr structure (It can be set to NULL if the client address size is not needed).
+
+### Example
+
+```cpp
+struct sockaddr_in clientAddress;
+socklen_t clientAddressLength = sizeof(clientAddress);
+
+int clientSocket = accept(sockfd, (struct sockaddr*)&clientAddress, &clientAddressLength);
+if (clientSocket == -1) {
+    // Handle error
+    perror("accept");
+    exit(1);
+}
+```
 
 ## Socket communication
 
@@ -95,6 +147,20 @@ ssize_t send(int socketfd, const void *buffer, size_t len, int flags);
 * **len**: Size of the data to be sent.
 * **flags**: Set to 0 for normal operation.
 
+### Example
+
+```cpp
+const char* message = "Hello, client!";
+ssize_t bytesSent = send(clientSocket, message, strlen(message), 0);
+
+if (bytesSent == -1) {
+    // Handle error
+    perror("send");
+    exit(1);
+}
+```
+
+
 ```cpp
 ssize_t recv(int socketfd, void *buffer, size_t len, int flags);
 ```
@@ -103,6 +169,21 @@ ssize_t recv(int socketfd, void *buffer, size_t len, int flags);
 * **buffer**: Pointer to the buffer that will store the received data.
 * **len**: Size of the buffer.
 * **flags**: Set to 0 for normal operation.
+
+### Example
+
+```cpp
+char buffer[1024];
+ssize_t bytesRead = recv(clientSocket, buffer, sizeof(buffer), 0);
+
+if (bytesRead == -1) {
+    // Handle error
+    perror("recv");
+    exit(1);
+}
+```
+
+// Process received data
 
 ## Closing a socket
 
