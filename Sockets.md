@@ -334,8 +334,8 @@ By following the guidance provided in this documentation, developers can gain a 
 
 ## Additional Resources
 
-* [Network socket](https://en.wikipedia.org/wiki/Network_socket)
-* [Socket Programming in C](https://www.youtube.com/playlist?list=PLZIwlOSv75K7jXcVABdIo3wyKp5NwXKlW)
-* [Beej's Guide to Network Programming](https://beej.us/guide/bgnet/html/)
+* [Network socket](https://en.wikipedia.org/wiki/Network_socket){:target="_blank"}
+* [Socket Programming in C](https://www.youtube.com/playlist?list=PLZIwlOSv75K7jXcVABdIo3wyKp5NwXKlW){:target="_blank"}
+* [Beej's Guide to Network Programming](https://beej.us/guide/bgnet/html/){:target="_blank"}
 
 Reading the above resources will help you gain a deeper understanding of socket programming and its applications. It is also recommended to read the manual pages for the socket functions and methods discussed in this documentation to learn more about their usage and behavior.
