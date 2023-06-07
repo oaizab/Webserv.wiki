@@ -39,7 +39,7 @@ int socket(int domain, int type, int protocol);
 * `type`: Specifies the socket type (e.g., SOCK_STREAM for TCP).
 * `protocol`: Typically set to 0 to choose the default protocol for the given domain and type. For TCP/IP, this is usually `IPPROTO_TCP`.
 
-### Example
+Here's an example that demonstrates how to use the `socket()` function:
 
 ```cpp
 int sockfd = socket(AF_INET, SOCK_STREAM, 0);
