@@ -1,5 +1,3 @@
-# Webserv Documentation
-
 Welcome to the Webserv wiki! This guide provides an overview
 of the various aspects of our server and how to configure and use it
 effectively. Below you will find links to the detailed documentation for each
