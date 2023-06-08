@@ -36,5 +36,5 @@ and handling multiple connections simultaneously.
 
 We hope this documentation provides you with the necessary information to
 configure and utilize our web server effectively. If you have any further
-questions or need assistance, feel free to reach out to our support team. Happy
+questions or need assistance, feel free to reach out. Happy
 coding!
