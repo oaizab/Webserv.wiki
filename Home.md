@@ -15,7 +15,7 @@ on the structure and options available in the config file.
 
 [Click here to access the Config File documentation](https://github.com/oaizab/Webserv/wiki/Configuration-File)
 
-## HTTP (HyperText Transfer Protocol)
+## HTTP
 HTTP is the foundation of communication between web servers and clients. This
 documentation delves into the intricacies of the HTTP protocol, including
 request and response structures, status codes, headers, and handling different
