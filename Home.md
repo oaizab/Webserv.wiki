@@ -4,7 +4,7 @@ effectively. Below you will find links to the detailed documentation for each
 topic:
 
 1. [Configuration File](https://github.com/oaizab/Webserv/wiki/Configuration-File)
-2. [HTTP (HyperText Transfer Protocol)](https://github.com/oaizab/Webserv/wiki/HTTP-(HyperText-Transfer-Protocol))
+2. [HTTP](https://github.com/oaizab/Webserv/wiki/HTTP)
 3. [Sockets](https://github.com/oaizab/Webserv/wiki/Sockets)
 
 ## Config File
