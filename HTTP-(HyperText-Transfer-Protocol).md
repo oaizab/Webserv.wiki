@@ -142,7 +142,7 @@ HTTP/1.1 [RFC 7230](https://www.rfc-editor.org/rfc/rfc7230) and [RFC 7231](https
 
 ## Additional Resources
 
-* [HTTP/1.1 RFC 7230](https://www.rfc-editor.org/rfc/rfc7230)
-* [HTTP/1.1 RFC 7231](https://www.rfc-editor.org/rfc/rfc7231)
 * [HTTP: The Definitive Guide](https://www.amazon.com/HTTP-Definitive-Guide-Guides/dp/1565925092)
 * [MDN HTTP Documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP)
+* [HTTP/1.1 RFC 7230](https://www.rfc-editor.org/rfc/rfc7230)
+* [HTTP/1.1 RFC 7231](https://www.rfc-editor.org/rfc/rfc7231)
